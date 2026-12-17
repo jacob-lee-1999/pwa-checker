@@ -1,27 +1,31 @@
+/* 색, 글꼴, 카드 모양은 설치 가이드(public/ios-guide)와 같다. 옛 iOS 를 위해 light-dark() 대신 미디어 쿼리를 쓴다 */
 :root {
-  --text: #3f3a47;
-  --text-h: #08060d;
-  --muted: #6b6375;
-  --bg: #f7f7f8;
-  --card: #fff;
-  --border: #e5e4e7;
+  --bg: #fff;
+  --ink: #141414;
+  --mute: #5b5b58;
+  --pl: #d8d8d4;
+  --band: #d8d8d4;
+  --hl: #ff4a1c;
   --ok: #1a7f37;
   --warn: #9a6700;
   --bad: #cf222e;
-  font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+  font: 16px/1.6 'Hanken Grotesk', 'Noto Sans KR', 'Noto Sans JP', system-ui, sans-serif;
   color-scheme: light dark;
-  color: var(--text);
+  color: var(--ink);
   background: var(--bg);
+}
+
+:root:lang(ja) {
+  font-family: 'Hanken Grotesk', 'Noto Sans JP', 'Noto Sans KR', system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #c9ccd1;
-    --text-h: #f3f4f6;
-    --muted: #9ca3af;
-    --bg: #16171d;
-    --card: #1f2028;
-    --border: #2e303a;
+    --bg: #1a1a19;
+    --ink: #f1f1ee;
+    --mute: #a9a9a4;
+    --pl: #2c2c2a;
+    --band: #262624;
     --ok: #3fb950;
     --warn: #d29922;
     --bad: #f85149;
@@ -33,45 +37,55 @@ body {
 }
 
 main {
-  max-width: 640px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 24px 16px 48px;
+  padding: 32px 16px 56px;
 }
 
 header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
 
 h1 {
-  color: var(--text-h);
-  font-size: 1.5rem;
+  font-size: 32px;
+  font-size: clamp(32px, 6vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
 select {
   font: inherit;
-  padding: 4px 8px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--card);
-  color: var(--text-h);
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--pl);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--hl);
+  outline-offset: 2px;
 }
 
 h2 {
-  color: var(--text-h);
-  font-size: 1.1rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
   margin: 0 0 12px;
 }
 
 section {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
+  background: var(--band);
+  border-radius: 20px;
+  padding: 20px 18px;
   margin-bottom: 16px;
 }
 
@@ -83,12 +97,11 @@ dl {
 }
 
 dt {
-  color: var(--muted);
+  color: var(--mute);
 }
 
 dd {
   margin: 0;
-  color: var(--text-h);
   overflow-wrap: anywhere;
 }
 
@@ -99,10 +112,21 @@ code {
 .badge {
   display: inline-block;
   font-weight: 700;
-  font-size: 1.05rem;
-  margin-bottom: 8px;
+  font-size: 1.25rem;
+  margin-bottom: 4px;
 }
 
 .ok { color: var(--ok); }
 .switch-browser, .update-os, .unknown { color: var(--warn); }
 .unsupported { color: var(--bad); }
+
+.guide {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--hl);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}

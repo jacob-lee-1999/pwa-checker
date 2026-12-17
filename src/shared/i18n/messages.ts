@@ -38,6 +38,7 @@ export const ko = {
   unknownDevice: '기기를 확인할 수 없습니다.',
 
   'how.iosShare': '공유 버튼 > 홈 화면에 추가',
+  iosGuide: '화면으로 보는 설치 방법',
   'how.iosOpenSafari': '메뉴 > 다른 브라우저로 열기 > Safari',
   'how.iosUpdate': '설정 > 일반 > 소프트웨어 업데이트',
   'how.androidOpenOther': '메뉴 > 다른 브라우저로 열기',
@@ -90,6 +91,7 @@ export const ja: Record<MessageKey, string> = {
   unknownDevice: '端末を判定できません。',
 
   'how.iosShare': '共有ボタン > ホーム画面に追加',
+  iosGuide: '画面で見るインストール方法',
   'how.iosOpenSafari': 'メニュー > 他のブラウザで開く > Safari',
   'how.iosUpdate': '設定 > 一般 > ソフトウェアアップデート',
   'how.androidOpenOther': 'メニュー > 他のブラウザで開く',
@@ -140,6 +142,7 @@ export const en: Record<MessageKey, string> = {
   unknownDevice: 'Could not identify this device.',
 
   'how.iosShare': 'Share button > Add to Home Screen',
+  iosGuide: 'Step-by-step guide with screenshots (Korean)',
   'how.iosOpenSafari': 'Menu > Open in browser > Safari',
   'how.iosUpdate': 'Settings > General > Software Update',
   'how.androidOpenOther': 'Menu > Open in browser',

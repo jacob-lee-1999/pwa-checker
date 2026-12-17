@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vpsafe iOS 설치 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141414,#f1f1ee);--mute:light-dark(#5b5b58,#a9a9a4);--pl:light-dark(#d8d8d4,#2c2c2a);--band:light-dark(#d8d8d4,#262624);--hl:#ff4a1c;--ph:#1c1c1e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk","Noto Sans KR","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+body.ja{font-family:"Hanken Grotesk","Noto Sans JP","Noto Sans KR",system-ui,sans-serif}
+body.ko .ja,body.ja .ko{display:none}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.top small{font-weight:700;font-size:15px}
+.seg{display:flex;gap:4px;background:var(--pl);padding:4px;border-radius:12px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg);font-weight:700;box-shadow:0 1px 3px #0003}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.08;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+.lead{max-width:62ch;margin:0;color:var(--mute);font-size:17px}
+.pick{margin-top:24px}
+.pick .seg{background:var(--ink)}
+.pick .seg button{color:var(--bg)}
+.pick .seg button[aria-pressed=true]{background:#ffe600;color:#141414}
+.hint{font-size:14px;color:var(--mute);margin:10px 0 0}
+#det{color:var(--ink);font-weight:700}
+.guide{padding-top:8px}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 16px;scrollbar-width:thin}
+.card{flex:0 0 clamp(240px,30%,300px);scroll-snap-align:start;background:var(--band);border-radius:20px;padding:20px 18px}
+.card p{margin:16px 0 0;font-size:16px}
+.card p b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--hl);color:#fff;font-size:15px;margin-right:8px}
+.card p strong{color:var(--hl)}
+.nav{display:flex;gap:8px;justify-content:flex-end}
+.nav button{font:inherit;font-size:22px;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.note{max-width:70ch;margin:8px 0 0;padding-left:14px;border-left:4px solid #ffe600}
+/* phone */
+.ph{width:200px;margin:0 auto;background:var(--ph);border-radius:34px;padding:9px;box-shadow:0 10px 24px #0003}
+.scr{position:relative;height:400px;border-radius:26px;overflow:hidden;background:#fff;color:#111;font:12px/1.3 -apple-system,"Noto Sans KR","Noto Sans JP",sans-serif;display:flex;flex-direction:column}
+.scr svg{width:20px;height:20px;fill:none;stroke:#0a7aff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pg{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.pg b{display:block;height:70px;border-radius:10px;background:linear-gradient(135deg,#b9d4cf,#7aa6a0)}
+.pg span{display:block;height:9px;border-radius:5px;background:#e3e3e0}.pg span.s{width:60%}
+.pg b.c{height:40px;background:#ecece9}
+.url{margin:8px 10px;padding:7px 10px;border-radius:10px;background:#ececee;text-align:center;font-size:12px;color:#333}
+.tb{display:flex;justify-content:space-around;padding:6px 4px 14px;background:#f7f7f7;border-top:1px solid #ddd}
+.tb i,.cb i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%}
+.cb{display:flex;align-items:center;gap:6px;margin:0 8px 14px;padding:4px;border-radius:22px;background:#f2f2f4f0;box-shadow:0 2px 10px #0002}
+.cb .url{flex:1;margin:0;background:none}
+.hl{position:relative;outline:3px solid var(--hl);outline-offset:1px;border-radius:9px;z-index:2}
+i.hl{border-radius:50%}
+.hl::after{content:"";position:absolute;inset:-7px;border-radius:inherit;border:3px solid var(--hl);opacity:.5;animation:p 1.4s ease-out infinite}
+@keyframes p{from{transform:scale(.85);opacity:.7}to{transform:scale(1.15);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hl::after{animation:none;opacity:0}}
+.dim{position:absolute;inset:0;background:#0006;z-index:1}
+.menu{position:absolute;right:10px;bottom:62px;width:150px;background:#f7f7f8;border-radius:14px;z-index:2;overflow:visible;box-shadow:0 6px 20px #0004}
+.menu div{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #ddd}
+.menu svg{width:16px;height:16px}
+.sh{position:absolute;left:0;right:0;bottom:0;top:96px;background:#f2f2f7;border-radius:14px 14px 0 0;z-index:2;padding:10px;display:flex;flex-direction:column;gap:8px}
+.sh .hd{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:8px}
+.sh .hd b{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#b9d4cf,#7aa6a0)}
+.row{display:flex;gap:8px;overflow:hidden}
+.row u{flex:none;width:38px;height:38px;border-radius:50%;text-decoration:none}
+.lst{background:#fff;border-radius:10px}
+.lst div{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid #eee;background:#fff}
+.lst div:last-child{border:0}
+.lst svg{width:16px;height:16px;stroke:#111}
+.gr{display:flex;gap:8px;overflow:hidden;align-items:flex-start}
+.gr div{flex:none;width:52px;text-align:center;font-size:10px;padding:4px 2px}
+.gr div em{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 4px;border-radius:10px;background:#fff;font-style:normal}
+.gr div em svg{stroke:#111}
+.sw{font-size:13px;color:var(--hl);font-weight:700;text-align:right}
+.ah{display:flex;justify-content:space-between;align-items:center;padding:14px 10px 10px;background:#f7f7f7;border-bottom:1px solid #ddd;font-size:12px}
+.ah span{color:#0a7aff;padding:2px 5px}
+.ad{display:flex;gap:10px;margin:14px 10px;padding:10px;background:#fff;border-radius:10px;border:1px solid #e3e3e3}
+.ad b{flex:none;width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#b9d4cf,#7aa6a0)}
+.ad p{margin:0;font-size:12px}.ad p+p{color:#888;margin-top:6px;font-size:11px}
+.tg{display:flex;justify-content:space-between;align-items:center;margin:0 10px;padding:10px;background:#fff;border-radius:10px;border:1px solid #e3e3e3}
+.tg i{width:38px;height:22px;border-radius:11px;background:#34c759;position:relative}
+.tg i::after{content:"";position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.addbg{flex:1;background:#f2f2f7}
+.shot{position:relative;width:min(100%,260px);margin:0 auto;border-radius:30px;overflow:hidden;border:8px solid var(--ph);box-shadow:0 10px 24px #0003;background:var(--ph)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:603/1311}
+.shot i{position:absolute;border:3px solid var(--hl);border-radius:10px;box-shadow:0 0 0 3px #fff8}
+.shot i::after{content:"";position:absolute;inset:-6px;border-radius:12px;border:3px solid var(--hl);opacity:.5;animation:p 1.4s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.shot i::after{animation:none;opacity:0}}
+/* lower */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,4vw,48px)}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0 0 12px}
+ul{margin:0;padding-left:20px}li{margin-bottom:10px}
+.lower{background:var(--band)}
+.fine{font-size:13px;color:var(--mute);margin:28px 0 0}
+</style>
+</head>
+<body class="ko">
+<header class="band">
+ <div class="in">
+  <div class="top">
+   <small>vpsafe.xyz</small>
+   <div class="seg" role="group" aria-label="Language">
+    <button id="l-ko" data-l="ko"><span class="ko">한국어</span><span class="ja">韓国語</span></button>
+    <button id="l-ja" data-l="ja">日本語</button>
+   </div>
+  </div>
+  <h1><span class="ko">iPhone 홈 화면에 vpsafe 설치하기</span><span class="ja">iPhone のホーム画面に vpsafe を追加する</span></h1>
+  <p class="lead"><span class="ko">Safari 는 iOS 버전마다 버튼 위치가 다릅니다. 내 iOS 버전을 고르고, 화면에서 빨간 테두리를 친 곳을 차례로 누르세요.</span><span class="ja">Safari のボタンの位置は iOS のバージョンによって違います。お使いの iOS バージョンを選び、画面の赤い枠のところを順番にタップしてください。</span></p>
+  <div class="pick">
+   <div class="seg" id="vers" role="group" aria-label="iOS">
+    <button id="v-v27" data-v="v27">iOS 27</button>
+    <button id="v-v26" data-v="v26">iOS 26</button>
+    <button id="v-v15" data-v="v15">iOS 15 – 18</button>
+    <button id="v-v13" data-v="v13">iOS 13 – 14</button>
+    <button id="v-v11" data-v="v11">iOS 11 – 12</button>
+   </div>
+   <p class="hint"><span id="det"></span> <span class="ko">버전 확인: 설정 &gt; 일반 &gt; 정보 &gt; iOS 버전</span><span class="ja">バージョンの確認: 設定 &gt; 一般 &gt; 情報 &gt; iOS バージョン</span></p>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="band guide">
+  <div class="in">
+   <div class="car" id="car" tabindex="0" aria-label="Steps"></div>
+   <div class="nav"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+   <p class="note" id="note"></p>
+  </div>
+ </section>
+
+ <section class="band lower">
+  <div class="in cols">
+   <div>
+    <h2><span class="ko">시작하기 전에</span><span class="ja">始める前に</span></h2>
+    <ul class="ko">
+     <li><b>Safari 로 여세요.</b> 카카오톡, LINE, 인스타그램 같은 앱 안에서 연 화면에서는 설치할 수 없습니다. 앱의 메뉴에서 "Safari 로 열기"를 누르세요.</li>
+     <li>Safari 주소창에 <b>vpsafe.xyz</b> 를 입력해 사이트를 엽니다.</li>
+     <li>iPad 는 공유 버튼이 아래가 아니라 <b>화면 오른쪽 위</b> 주소창 옆에 있습니다.</li>
+     <li>iOS 16.4 이상이면 Chrome, Edge 에서도 됩니다. 주소창 오른쪽 공유 버튼 &gt; 홈 화면에 추가.</li>
+    </ul>
+    <ul class="ja">
+     <li><b>Safari で開いてください。</b>LINE、Instagram などのアプリ内で開いた画面からは追加できません。アプリのメニューから「Safari で開く」を選んでください。</li>
+     <li>Safari のアドレスバーに <b>vpsafe.xyz</b> と入力してサイトを開きます。</li>
+     <li>iPad では共有ボタンが下ではなく、<b>画面右上</b>のアドレスバーの横にあります。</li>
+     <li>iOS 16.4 以降なら Chrome、Edge からも追加できます。アドレスバー右の共有ボタン &gt; ホーム画面に追加。</li>
+    </ul>
+   </div>
+   <div>
+    <h2><span class="ko">버튼이 안 보일 때</span><span class="ja">ボタンが見つからないとき</span></h2>
+    <ul class="ko">
+     <li><b>아래 막대가 사라졌다면</b> 화면을 살짝 아래로 끌어내리거나 화면 맨 아래를 누르면 다시 나타납니다.</li>
+     <li><b>홈 화면에 추가가 목록에 없다면</b> 목록 맨 아래 "작업 편집…"에서 켤 수 있습니다.</li>
+     <li><b>공유 버튼이나 메뉴가 그림과 전혀 다르다면</b> Safari 가 아닌 앱 안 브라우저일 가능성이 큽니다. Safari 로 다시 여세요.</li>
+     <li>설치가 끝나면 홈 화면에 새로 생긴 아이콘으로 실행하세요. Safari 탭이 아니라 앱처럼 따로 열립니다.</li>
+    </ul>
+    <ul class="ja">
+     <li><b>下のバーが消えたときは</b>画面を少し下に引くか、画面のいちばん下をタップすると再び表示されます。</li>
+     <li><b>「ホーム画面に追加」が一覧にないときは</b>一覧のいちばん下の「アクションを編集…」から表示できます。</li>
+     <li><b>共有ボタンやメニューが絵とまったく違うときは</b> Safari ではなくアプリ内ブラウザの可能性が高いです。Safari で開き直してください。</li>
+     <li>追加が終わったら、ホーム画面に新しくできたアイコンから開いてください。Safari のタブではなく、アプリのように別の画面で開きます。</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+</main>
+
+<script>
+{
+const P={
+ share:'<path d="M12 3v12M8 7l4-4 4 4M7 10H5v11h14V10h-2"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ fwd:'<path d="M9 5l7 7-7 7"/>',
+ book:'<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/>',
+ tabs:'<path d="M8 8h12v12H8zM4 16V4h12"/>',
+ dots:'<circle cx="5" cy="12" r="1.6" fill="#0a7aff"/><circle cx="12" cy="12" r="1.6" fill="#0a7aff"/><circle cx="19" cy="12" r="1.6" fill="#0a7aff"/>',
+ plus:'<path d="M4 4h16v16H4zM12 8v8M8 12h8"/>',
+ copy:'<path d="M8 8h12v12H8zM4 16V4h12"/>',
+ star:'<path d="M12 3l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 10l6-1z"/>',
+ glasses:'<path d="M3 13a3 3 0 106 0 3 3 0 10-6 0M15 13a3 3 0 106 0 3 3 0 10-6 0M9 13h6"/>'
+};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+
+const T={
+ ko:{
+  det:'이 기기는 iOS {v} 로 보여 해당 탭을 열었습니다.',
+  l:['복사','읽기 목록에 추가','책갈피 추가','즐겨찾기에 추가','홈 화면에 추가'],
+  g:['복사','읽기 목록에 추가','책갈피 추가','홈 화면에 추가'],
+  cancel:'취소',addT:'홈 화면에 추가',add:'추가',swipe:'← 왼쪽으로 밀기',
+  steps:{
+   v27:['주소창 왼쪽의 <strong>≡ 버튼</strong>(페이지 메뉴)을 누릅니다.','메뉴에서 <strong>공유</strong>를 누릅니다.','아래 줄 맨 오른쪽의 <strong>더 보기</strong>(∨)를 누릅니다.','펼쳐진 목록에서 <strong>홈 화면에 추가</strong>를 누릅니다.','<strong>웹 앱으로 열기</strong>가 켜진 것을 확인하고 오른쪽 위 <strong>추가</strong>를 누릅니다.','홈 화면에 생긴 <strong>남다플랫폼</strong> 아이콘으로 실행합니다.'],
+   v26:['주소창 오른쪽의 <strong>···</strong> (점 세 개) 버튼을 누릅니다.','메뉴에서 <strong>공유</strong>를 누릅니다.','아래 줄 맨 오른쪽의 <strong>더 보기</strong>(∨)를 누릅니다.','펼쳐진 목록에서 <strong>홈 화면에 추가</strong>를 누릅니다.','<strong>웹 앱으로 열기</strong>가 켜진 것을 확인하고 오른쪽 위 <strong>추가</strong>를 누릅니다.','홈 화면에 생긴 <strong>남다플랫폼</strong> 아이콘으로 실행합니다.'],
+   v15:['화면 아래 막대 가운데의 <strong>공유 버튼</strong>(네모에서 화살표가 위로 나온 모양)을 누릅니다.','공유 시트가 열리면 목록을 위로 밀어 올립니다.','<strong>홈 화면에 추가</strong>(영어 화면에서는 Add to Home Screen)를 누릅니다.','오른쪽 위 <strong>추가</strong>(Add)를 누릅니다.','홈 화면에 생긴 <strong>남다플랫폼</strong> 아이콘으로 실행합니다.'],
+   v13:['화면 아래 막대 가운데의 <strong>공유 버튼</strong>(네모에서 화살표가 위로 나온 모양)을 누릅니다.','목록을 위로 밀어 올려 아래쪽의 <strong>홈 화면에 추가</strong>를 누릅니다.','오른쪽 위 <strong>추가</strong>를 누릅니다.'],
+   v11:['화면 아래 막대 가운데의 <strong>공유 버튼</strong>(네모에서 화살표가 위로 나온 모양)을 누릅니다.','아래쪽 아이콘 줄을 왼쪽으로 밀어 <strong>홈 화면에 추가</strong>를 누릅니다.','오른쪽 위 <strong>추가</strong>를 누릅니다.']
+  },
+  note:{
+   v27:'iOS 27 은 메뉴 버튼이 주소창 왼쪽의 ≡ 로 바뀌었습니다. 주소창 오른쪽의 네모 버튼은 탭 목록이니 누르지 마세요.',
+   v26:'업데이트 후 처음에는 ··· 위에 "북마크, 공유 메뉴 및 열린 탭 보기" 안내가 뜰 수 있습니다. 닫고 ··· 를 누르세요. 설정 &gt; 앱 &gt; Safari 에서 탭 레이아웃을 바꿨다면 아래 막대에 공유 버튼이 바로 보이니 그것부터 누르면 됩니다.',
+   v15:'iOS 15.5, 16.3, 17.3, 18.5 실제 iPhone 에서 모두 같은 순서였습니다. 사진은 iOS 16.3 이고, 테스트 기기가 영어로 설정되어 있어 화면 글자가 영어입니다. iOS 15–18 에는 웹 앱으로 열기 스위치가 없습니다. 주소창을 위로 옮긴 경우에도 공유 버튼은 아래 막대에 있습니다.',
+   v13:'iOS 13 부터 공유 메뉴가 세로 목록으로 바뀌었습니다. 홈 화면에 추가는 목록 아래쪽에 있습니다.',
+   v11:'iOS 11.3 보다 낮으면 추가해도 제대로 동작하지 않습니다. 설정 &gt; 일반 &gt; 소프트웨어 업데이트에서 11.3 이상으로 올려 주세요.'
+  }
+ },
+ ja:{
+  det:'この端末は iOS {v} のようなので、そのタブを開きました。',
+  l:['コピー','リーディングリストに追加','ブックマークを追加','お気に入りに追加','ホーム画面に追加'],
+  g:['コピー','リーディングリストに追加','ブックマークを追加','ホーム画面に追加'],
+  cancel:'キャンセル',addT:'ホーム画面に追加',add:'追加',swipe:'← 左にスワイプ',
+  steps:{
+   v27:['アドレスバー左の<strong>≡ ボタン</strong>(ページメニュー)をタップします。','メニューの<strong>共有</strong>をタップします。','下の列のいちばん右の<strong>表示を増やす</strong>(∨)をタップします。','広がった一覧の<strong>ホーム画面に追加</strong>をタップします。','名前の欄を消して<strong>Namda Platform</strong>と入力します。<strong>ウェブアプリとして開く</strong>がオンになっていることを確認し、右上の<strong>追加</strong>をタップします。','ホーム画面にできた<strong>Namda Platform</strong>のアイコンから開きます。'],
+   v26:['アドレスバー右の <strong>···</strong>(点が3つ)ボタンをタップします。','メニューの<strong>共有</strong>をタップします。','下の列のいちばん右の<strong>表示を増やす</strong>(∨)をタップします。','広がった一覧の<strong>ホーム画面に追加</strong>をタップします。','名前の欄を消して<strong>Namda Platform</strong>と入力します。<strong>Webアプリとして開く</strong>がオンになっていることを確認し、右上の<strong>追加</strong>をタップします。','ホーム画面にできた<strong>Namda Platform</strong>のアイコンから開きます。'],
+   v15:['画面下のバーの真ん中にある<strong>共有ボタン</strong>(四角から上向きの矢印が出ている形)をタップします。','共有シートが開いたら、一覧を上にスワイプします。','<strong>ホーム画面に追加</strong>(英語表示では Add to Home Screen)をタップします。','名前の欄を消して<strong>Namda Platform</strong>と入力し、右上の<strong>追加</strong>(Add)をタップします。','ホーム画面にできた<strong>Namda Platform</strong>のアイコンから開きます。'],
+   v13:['画面下のバーの真ん中にある<strong>共有ボタン</strong>(四角から上向きの矢印が出ている形)をタップします。','一覧を上にスワイプして、下のほうにある<strong>ホーム画面に追加</strong>をタップします。','右上の<strong>追加</strong>をタップします。'],
+   v11:['画面下のバーの真ん中にある<strong>共有ボタン</strong>(四角から上向きの矢印が出ている形)をタップします。','下の段のアイコンの列を左にスワイプして<strong>ホーム画面に追加</strong>をタップします。','右上の<strong>追加</strong>をタップします。']
+  },
+  note:{
+   v27:'iOS 27 ではメニューボタンがアドレスバー左の ≡ に変わりました。アドレスバー右の四角いボタンはタブ一覧なので押さないでください。',
+   v26:'アップデート後の最初は、··· の上に案内の吹き出しが出ることがあります。閉じてから ··· をタップしてください。設定 &gt; アプリ &gt; Safari でタブのレイアウトを変えている場合は、下のバーに共有ボタンが直接表示されるので、そこからタップしてください。',
+   v15:'iOS 15.5・16.3・17.3・18.5 の実機で、どれも同じ手順でした。写真は iOS 16.3 で、テスト端末が英語設定のため画面の文字は英語です。iOS 15〜18 には「Webアプリとして開く」スイッチはありません。アドレスバーを上に表示する設定でも、共有ボタンは下のバーにあります。',
+   v13:'iOS 13 から共有メニューが縦の一覧になりました。「ホーム画面に追加」は一覧の下のほうにあります。',
+   v11:'iOS 11.3 より前のバージョンでは、追加しても正しく動きません。設定 &gt; 一般 &gt; ソフトウェアアップデートで 11.3 以降にしてください。'
+  }
+ }
+};
+
+const MK={"13-ko": [[[180.7, 789.3, 40.0, 40.0]], [[14.7, 706.0, 372.7, 33.3]], [[340.0, 64.0, 56.0, 37.3]]], "11-ko": [[[180.7, 789.3, 40.0, 40.0]], [[158.0, 680.7, 74.7, 102.7]], [[340.0, 64.0, 56.0, 37.3]]], "13-ja": [[[180.7, 789.3, 40.0, 40.0]], [[14.7, 706.0, 372.7, 33.3]], [[340.0, 64.0, 56.0, 37.3]]], "11-ja": [[[180.7, 789.3, 40.0, 40.0]], [[158.0, 680.7, 74.7, 102.7]], [[340.0, 64.0, 56.0, 37.3]]],"26-ko":[[[320,792,48,48]],[[121.7,501.0,250,42.0]],[[292.3,726.3,82,138.3]],[[16,615.3,370,50.3]],[[328,92,54,36],[319,305.3,63,28]],[[216,189,64,64]]],"26-ja":[[[320,792,48,48]],[[123.3,481,250,42]],[[292.3,726.3,82,138.3]],[[16,615.3,370,50.3]],[[90,159.7,304,45],[319,305.3,63,28],[326,92,56,36]],[[216,189,64,64]]],"27-ko":[[[90,792,48,48]],[[81.7,393,250,42]],[[291.7,730.7,82,134.3]],[[16,612,370,50.3]],[[328,82,54,36],[319,295.3,63,28]],[[310,189,64,64]]],"27-ja":[[[90,792,48,48]],[[84.3,393.0,250,42]],[[291.7,730.7,82,134.3]],[[16,612,370,50.3]],[[90,149.7,304,45],[319,295.3,63,28],[326,82,56,36]],[[310,189,64,64]]],"15-ko":[[[180.7,798.8,39.3,39.3]],[[16.4,656.0,370.6,203.0]],[[16.4,614.1,370.6,51.1]],[[350.9,73.3,40.6,30.1]],[[216.7,283.5,62.9,62.9]]],"15-ja":[[[180.0,802.7,39.3,39.3]],[[18.3,636.4,366.6,222.6]],[[18.3,586.6,366.6,47.1]],[[349.6,76.6,40.6,30.1],[83.8,155.2,318.2,36.0]],[[216.1,288.1,62.9,62.9]]]};
+const F={v27:'shot',v26:'shot',v15:'shot',v13:'shot',v11:'shot'};
+
+const pg='<div class="pg"><b></b><span></span><span></span><span class="s"></span><b class="c"></b><span></span><span class="s"></span></div>';
+const tb=()=>`<div class="tb">${['back','fwd','share','book','tabs'].map(n=>`<i class="${n=='share'?'hl':''}">${ic(n)}</i>`).join('')}</div>`;
+const url='<div class="url">vpsafe.xyz</div>';
+const apps='<div class="row">'+['#34c759','#0a7aff','#ff9500','#af52de','#ff2d55'].map(c=>`<u style="background:${c}"></u>`).join('')+'</div>';
+const head='<div class="hd"><b></b><span>vpsafe.xyz</span></div>';
+
+function frame(k,t){
+ switch(k){
+  case 'top':return url+pg+tb();
+  case 'bottom':return pg+url+tb();
+  case 'list':{const ic5=['copy','glasses','book','star','plus'];return pg+'<div class="dim"></div><div class="sh">'+head+apps+'<div class="lst">'+t.l.map((s,i)=>`<div class="${i==4?'hl':''}"><span>${s}</span>${ic(ic5[i])}</div>`).join('')+'</div></div>';}
+  case 'grid':{const ic4=['copy','glasses','book','plus'];return pg+'<div class="dim"></div><div class="sh">'+apps+apps.replace(/#[0-9a-f]+/g,'#c7c7cc')+'<div class="gr">'+t.g.map((s,i)=>`<div class="${i==3?'hl':''}"><em>${ic(ic4[i])}</em>${s}</div>`).join('')+'</div><div class="sw">'+t.swipe+'</div></div>';}
+  default:return `<div class="ah"><span>${t.cancel}</span><b>${t.addT}</b><span class="hl">${t.add}</span></div><div class="addbg"><div class="ad"><b></b><div><p>vpsafe.xyz</p><p>https://vpsafe.xyz/</p></div></div>`+'</div>';
+ }
+}
+
+let lang='ko',ver='v27',detV='';
+const ua=navigator.userAgent;
+if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){
+ const m=ua.match(/Version\/(\d+(?:\.\d+)?)/)||ua.match(/OS (\d+)_(\d+)/);
+ if(m){detV=m[2]?m[1]+'.'+m[2]:m[1];const v=parseFloat(detV);ver=v>=27?'v27':v>=26?'v26':v>=15?'v15':v>=13?'v13':'v11'}
+}
+const h=location.hash.slice(1);
+lang=h=='ja'||h=='ko'?h:(navigator.language||'').startsWith('ja')?'ja':'ko';
+
+const car=document.getElementById('car');
+function render(){
+ const t=T[lang];
+ document.body.className=lang;
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==ver));
+ document.getElementById('det').textContent=detV?t.det.replace('{v}',detV):'';
+ const pct=([x,y,w,h])=>`left:${x/4.02}%;top:${y/8.74}%;width:${w/4.02}%;height:${h/8.74}%`;
+ const key=ver.slice(1)+'-'+lang;
+ const pic=(k,i)=>F[ver]=='shot'
+  ?`<div class="shot"><img src="img/${key}-${i+1}.jpg" alt="" width="603" height="1311" loading="${i<2?'eager':'lazy'}">${MK[key][i].map(b=>`<i style="${pct(b)}"></i>`).join('')}</div>`
+  :`<div class="ph"><div class="scr">${frame(k,t)}</div></div>`;
+ const list=F[ver]=='shot'?t.steps[ver]:F[ver];
+ car.innerHTML=list.map((k,i)=>`<div class="card">${pic(k,i)}<p><b>${i+1}</b>${t.steps[ver][i]}</p></div>`).join('');
+ car.scrollLeft=0;
+ document.getElementById('note').innerHTML=t.note[ver];
+}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;history.replaceState(null,'','#'+lang);render()});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ver=b.dataset.v;render()});
+const step=d=>car.scrollBy({left:d*(car.firstElementChild.offsetWidth+16),behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+car.onkeydown=e=>{if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)};
+addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(x=='ko'||x=='ja'){lang=x;render()}});
+render();
+}
+</script>
+</body>
+</html>
